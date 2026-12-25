@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ten Crowns</title>
+<meta name="description" content="3D open-wheel racing game in the browser. Ten tracks, seven rivals, one goal: win them all.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+<div id="hud" hidden>
+  <div id="pos"><b id="pPos">8</b><span>/8</span></div>
+  <div id="laps"><div>Lap <b id="pLap">1/3</b></div><div><b id="pTime">0:00.00</b></div><div id="pBest"></div></div>
+  <ol id="board"></ol>
+  <canvas id="map" width="300" height="260"></canvas>
+  <div id="speed"><b id="pSpd">0</b><span>km/h</span><i id="pGear">1</i><div id="ers"><div id="ersF"></div></div></div>
+  <div id="msg" role="status"></div>
+  <div id="top"><button id="bCam" title="Camera (C)">Camera</button><button id="bSnd" title="Sound (M)">Sound</button><button id="bPause" title="Pause (P)">Pause</button></div>
+</div>
+<div id="touch" hidden><button id="tL" aria-label="Steer left">‹</button><button id="tR" aria-label="Steer right">›</button><button id="tB">Brake</button><button id="tE">Boost</button></div>
+<main id="menu">
+  <header><h1>Ten Crowns</h1><div id="champ"><p id="prog"></p><div id="barW"><div id="bar"></div></div></div><button id="trophy" hidden>View trophy</button></header>
+  <section id="track"><h2 id="tN"></h2><p id="tP"></p><dl id="tF"></dl>
+  <div class="opts">
+    <fieldset data-k="laps"><legend>Laps</legend><button data-v="1">1</button><button data-v="3">3</button><button data-v="5">5</button></fieldset>
+    <fieldset data-k="level"><legend>Rivals</legend><button data-v="0">Relaxed</button><button data-v="1">Fast</button><button data-v="2">Ruthless</button></fieldset>
+    <fieldset data-k="cam"><legend>Camera</legend><button data-v="0">Cockpit</button><button data-v="1">Helmet</button><button data-v="2">Chase</button></fieldset>
+    <fieldset data-k="help"><legend>Braking and steering assist</legend><button data-v="1">On</button><button data-v="0">Off</button></fieldset>
+  </div>
+  <button id="go" disabled>Loading…</button>
+  <dl id="kb"><div><dt>↑ ↓ ← →</dt><dd>drive (or WASD)</dd></div><div><dt>Space</dt><dd>boost</dd></div><div><dt>C</dt><dd>camera</dd></div><div><dt>R</dt><dd>back to track</dd></div><div><dt>P</dt><dd>pause</dd></div><div><dt>M</dt><dd>sound</dd></div></dl></section>
+  <nav id="cards" aria-label="Choose a track"></nav>
+</main>
+<div id="load" role="status">Loading track</div>
+<div id="pause" class="panel" hidden><h2>Paused</h2><button id="res" class="big">Resume</button><button id="again">Restart</button><button id="quit">Menu</button></div>
+<div id="end" class="panel" hidden><h2 id="eT"></h2><p id="eS"></p><table><tbody id="eB"></tbody></table><button id="next" class="big" hidden></button><button id="again2" class="big">Race again</button><button id="quit2">Menu</button></div>
+<div id="crown" hidden><canvas id="conf" aria-hidden="true"></canvas><div class="panel"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 14h52v26c0 18-11 30-26 30S34 58 34 40z"/><path d="M34 22H16c0 20 8 30 22 31M86 22h18c0 20-8 30-22 31" fill="none" stroke-width="7"/><path d="M55 68h10v18H55zM40 86h40v9H40zM33 95h54v11H33z"/></svg><h2>Champion</h2><p id="cS"></p><table><tbody id="cB"></tbody></table><button id="cM" class="big">Back to menu</button></div></div>
+<div id="err" class="panel" hidden><h2>The game did not start</h2><p id="errT"></p></div>
+<script>
+addEventListener('error',e=>{const q=document.getElementById('err');if(window.game||!q)return;q.hidden=false;document.getElementById('errT').textContent='The browser reported: '+(e.message||'a file could not be loaded')+'. Check that WebGL is enabled, then reload the page.'},true);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
